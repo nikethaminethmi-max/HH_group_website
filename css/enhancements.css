@@ -1,0 +1,165 @@
+/* ==========================================================================
+   VOYAGE LANKA GROUP — SUBTLE MICRO-EFFECTS (7 ENHANCEMENTS)
+   ========================================================================== */
+
+/* 1. THEMED SELECTION, SCROLLBAR & FORM ACCENT */
+::selection {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+html {
+  accent-color: var(--accent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--accent) var(--bg-primary);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--accent);
+  border-radius: 6px;
+}
+
+/* 2. BACK-TO-TOP BUTTON WITH PROGRESS RING */
+.fx-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bg-primary);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+  padding: 0;
+}
+
+.fx-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.fx-top:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.fx-top-ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+.fx-top-ring circle {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* 6. FOOTER & NAV LINK POLISH */
+.footer-links a {
+  display: inline-block;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0 1px no-repeat;
+  transition: color 0.3s ease, background-size 0.35s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .footer-links a:hover {
+    background-size: 100% 1px;
+  }
+
+  /* 3. BUTTON SHINE SWEEP (hover only) */
+  .fx-shine-btn {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .fx-shine-btn::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%);
+    transform: translateX(-120%);
+    pointer-events: none;
+  }
+
+  .fx-shine-btn:hover::after {
+    animation: fxShineSweep 0.7s ease forwards;
+  }
+
+  /* 4. CURSOR SPOTLIGHT GLOW ON CARDS (desktop only) */
+  .fx-card-rel {
+    position: relative;
+  }
+
+  .fx-spotlight-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.08),
+      transparent 60%
+    );
+    background: radial-gradient(
+      420px circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in srgb, var(--accent) 18%, transparent),
+      transparent 60%
+    );
+  }
+
+  .fx-spotlight-card:hover::after {
+    opacity: 1;
+  }
+
+  /* 5. SOFT THEMED GLOW ON CARD HOVER */
+  .fx-glow-card {
+    transition: box-shadow 0.35s ease;
+  }
+
+  .fx-glow-card:hover {
+    box-shadow: 0 18px 44px -18px rgba(255, 255, 255, 0.14);
+    box-shadow: 0 18px 44px -18px color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+}
+
+@keyframes fxShineSweep {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+
+/* 7. HERO KEN BURNS SLOW ZOOM (index.html only) */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-slide.is-active {
+    animation: fxKenBurns 7s ease-out forwards;
+  }
+}
+
+@keyframes fxKenBurns {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}

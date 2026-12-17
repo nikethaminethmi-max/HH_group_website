@@ -1,0 +1,252 @@
+/* ==========================================================================
+   HETTIHANDI GROUP — PREMIUM SCROLL ANIMATIONS & EFFECTS
+   Note: Never hide content in CSS by default; JS sets initial states.
+   ========================================================================== */
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+/* 1. Top Scroll Progress Bar */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 10001;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* 2. Word-Split & Line Reveal Masks */
+.word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+  margin-bottom: -0.06em;
+}
+
+.word-inner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.title-accent-line {
+  display: block;
+  width: 56px;
+  height: 2px;
+  background: var(--accent);
+  margin-top: 0.65rem;
+  transform-origin: left center;
+  will-change: transform;
+}
+
+/* 3. Overflow-Hidden Parallax Image Wrapper */
+.anim-img-wrap {
+  overflow: hidden;
+  border-radius: inherit;
+}
+
+.anim-img-wrap img {
+  will-change: transform, clip-path;
+}
+
+/* 4. Homepage Gold Section Divider */
+.section-gold-divider {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent 0%, rgba(198, 166, 107, 0.75) 50%, transparent 100%);
+  transform-origin: center;
+  will-change: transform, opacity;
+}
+
+/* 5. Timeline & Process Connector Lines */
+.timeline-track {
+  position: relative;
+}
+
+/* 6. Ahungalla Sea Turtles — Underwater Light Rays & Bubbles */
+.ah-hero-rays {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    -24deg,
+    rgba(66, 199, 185, 0.07) 0px,
+    rgba(66, 199, 185, 0.07) 36px,
+    transparent 36px,
+    transparent 110px
+  );
+  animation: ahRaysDrift 12s ease-in-out infinite alternate;
+}
+
+@keyframes ahRaysDrift {
+  0% { transform: translateX(-2%) scale(1.02); opacity: 0.55; }
+  100% { transform: translateX(2%) scale(1.05); opacity: 0.85; }
+}
+
+.ah-bubble-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.ah-anim-bubble {
+  position: absolute;
+  bottom: -24px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.7), rgba(66, 199, 185, 0.18));
+  opacity: 0;
+  animation: ahBubbleRise linear infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes ahBubbleRise {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  18% { opacity: 0.35; }
+  82% { opacity: 0.25; }
+  100% { transform: translateY(-105vh) translateX(18px); opacity: 0; }
+}
+
+/* 7. Ceylon Peacock Travels — Gold Shimmer Sweep */
+.cp-shimmer-target {
+  position: relative;
+}
+
+.cp-shimmer-target.is-shimmering::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(201, 162, 75, 0.32) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: cpShimmerOnce 1.25s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes cpShimmerOnce {
+  0% { transform: translateX(-100%); opacity: 0.9; }
+  100% { transform: translateX(100%); opacity: 0; }
+}
+
+/* 8. Chalana Boat Yard — Animated SVG Wave Dividers */
+.cby-wave-divider {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 58px;
+  overflow: hidden;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.cby-wave-divider--top {
+  top: -1px;
+  bottom: auto;
+  transform: rotate(180deg);
+}
+
+.cby-wave-track {
+  display: flex;
+  width: 200%;
+  height: 100%;
+  animation: cbyWaveSlide 16s linear infinite;
+  will-change: transform;
+}
+
+.cby-wave-track--slow {
+  animation-duration: 24s;
+  animation-direction: reverse;
+  opacity: 0.55;
+}
+
+@keyframes cbyWaveSlide {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* 9. Hetti Handi Auto Traders — Headlight & Champagne Shine Sweeps */
+.au-arrival-img-wrap {
+  position: relative;
+  overflow: hidden;
+}
+
+.au-headlight-sweep {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 20%, rgba(255, 245, 220, 0.38) 48%, rgba(185, 154, 104, 0.25) 54%, transparent 75%);
+  transform: translateX(-120%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.au-arrival-card.is-swept .au-headlight-sweep,
+.au-arrival-card:hover .au-headlight-sweep {
+  animation: auSweep 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes auSweep {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+
+.au-champagne-banner {
+  position: relative;
+  overflow: hidden;
+}
+
+.au-champagne-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.22) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: auBannerShine 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes auBannerShine {
+  0%, 55% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Reduced Motion Override */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress-bar,
+  .ah-hero-rays,
+  .ah-bubble-layer,
+  .cby-wave-divider,
+  .au-headlight-sweep {
+    display: none !important;
+  }
+  .cp-shimmer-target.is-shimmering::after,
+  .au-champagne-banner::after {
+    animation: none !important;
+    display: none !important;
+  }
+}
+
+
+/* Per-Theme Title Shimmer Sweep (Ahungalla, Chalana, Hetti Handi) */
+body.theme-ahungalla .cp-shimmer-target.is-shimmering::after {
+  background: linear-gradient(110deg, transparent 25%, rgba(66, 199, 185, 0.32) 50%, transparent 75%);
+}
+body.theme-chalana .cp-shimmer-target.is-shimmering::after {
+  background: linear-gradient(110deg, transparent 25%, rgba(170, 183, 196, 0.35) 50%, transparent 75%);
+}
+body.theme-auto .cp-shimmer-target.is-shimmering::after {
+  background: linear-gradient(110deg, transparent 25%, rgba(185, 154, 104, 0.32) 50%, transparent 75%);
+}
