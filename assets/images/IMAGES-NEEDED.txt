@@ -1,0 +1,13 @@
+Place the 8 distinct, high-resolution, properly licensed JPG images in this folder:
+
+OUR JOURNEY SECTION:
+1. journey-ahungalla-underwater.jpg       (Sea turtles swimming underwater)
+2. journey-ceylon-peacock-landscapes.jpg  (Scenic Sri Lankan landscapes & destinations)
+3. journey-chalana-boatyard-manufacturing.jpg (Fiberglass boat manufacturing & boatyard)
+4. journey-hettihandi-auto-showroom.jpg   (Premium automobiles & showroom)
+
+EXPLORE EACH ENTERPRISE SECTION:
+5. enterprise-ahungalla-conservation.jpg  (Turtle conservation & beach protection)
+6. enterprise-ceylon-peacock-luxury.jpg   (Luxury Sri Lankan hotels & travel experiences)
+7. enterprise-chalana-ocean-vessels.jpg   (Completed leisure boats & fishing vessels on ocean)
+8. enterprise-hettihandi-vehicles.jpg     (Premium vehicles in attractive settings)

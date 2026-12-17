@@ -1,0 +1,14 @@
+Place your compiled MP4 hero video in this folder as:
+
+  hero-voyage-lanka.mp4
+
+Recommended specifications:
+- Resolution: 1920x1080 (Full HD), 16:9
+- Duration: 15-25 seconds, seamless loop
+- Audio: None (muted)
+- File size: Under 8-12 MB (H.264 / MP4, web-optimized with faststart)
+- Suggested sequence:
+  1. Ahungalla Sea Turtles: underwater sea turtles & Sri Lankan ocean
+  2. Ceylon Peacock Travels: scenic Sri Lankan landscapes & luxury travel
+  3. Chalana Boat Yard: fiberglass boats on ocean & boat manufacturing
+  4. Hetti Handi Auto Traders: modern vehicles & automotive showroom
